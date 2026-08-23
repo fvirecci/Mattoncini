@@ -1,1 +1,194 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Baloo 2", "Nunito", sans-serif;
+  --font-body: "Nunito", sans-serif;
+
+  --color-brick-red: #d01012;
+  --color-brick-red-dark: #9c0c0e;
+  --color-brick-yellow: #f7d117;
+  --color-brick-yellow-dark: #c7a300;
+  --color-brick-blue: #0064b0;
+  --color-brick-blue-dark: #004a83;
+  --color-brick-green: #00963e;
+  --color-brick-green-dark: #006e2d;
+  --color-brick-orange: #f57f20;
+  --color-brick-orange-dark: #c05f0e;
+  --color-brick-ink: #22262b;
+  --color-paper: #edf3f7;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-brick-ink);
+  background-color: #e9f1f6;
+  background-image: radial-gradient(#cfe0ea 2.6px, transparent 2.8px);
+  background-size: 26px 26px;
+  touch-action: manipulation;
+  overflow-x: hidden;
+}
+
+* {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ---------- chunky toy buttons ---------- */
+.btn-chunky {
+  font-family: var(--font-display);
+  border-radius: 14px;
+  border-bottom-width: 5px;
+  border-bottom-style: solid;
+  transition:
+    transform 0.08s ease,
+    border-bottom-width 0.08s ease,
+    filter 0.15s ease;
+  will-change: transform;
+  cursor: pointer;
+}
+.btn-chunky:active {
+  transform: translateY(4px);
+  border-bottom-width: 1px;
+}
+.btn-chunky:disabled {
+  filter: grayscale(0.55) brightness(0.95);
+  cursor: not-allowed;
+}
+
+/* ---------- animations ---------- */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-18px) rotate(calc(var(--rot, 0deg) + 5deg));
+  }
+}
+.anim-floaty {
+  animation: floaty var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.anim-pop {
+  animation: pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes brick-drop {
+  0% {
+    transform: scale(0.2);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.anim-brick {
+  animation: brick-drop 0.18s ease-out both;
+}
+
+@keyframes star-pop {
+  0% {
+    transform: scale(0) rotate(-40deg);
+  }
+  70% {
+    transform: scale(1.3) rotate(8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+.anim-star {
+  animation: star-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotateZ(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--sway, 0px), 108vh, 0) rotateZ(var(--spin, 640deg));
+    opacity: 0.85;
+  }
+}
+.confetti-piece {
+  position: absolute;
+  top: -6vh;
+  animation: confetti-fall var(--dur, 3s) linear var(--delay, 0s) forwards;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+.anim-pulse-soft {
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+.anim-wiggle {
+  animation: wiggle 0.9s ease-in-out infinite;
+}
+
+@keyframes rise-in {
+  0% {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.anim-rise {
+  animation: rise-in 0.45s ease-out both;
+}
+
+/* ---------- scrollbars (scaffale) ---------- */
+.shelf-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.shelf-scroll::-webkit-scrollbar-track {
+  background: #dce7ee;
+  border-radius: 999px;
+}
+.shelf-scroll::-webkit-scrollbar-thumb {
+  background: #f7d117;
+  border: 2px solid #c7a300;
+  border-radius: 999px;
+}
